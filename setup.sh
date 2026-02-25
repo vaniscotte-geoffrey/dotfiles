@@ -25,6 +25,9 @@ $PCK_CMD install fzf
 echo "Installing neovim..."
 $PCK_CMD install neovim
 
+echo "Installing starship..."
+$PCK_CMD install starship
+
 ###########################
 # Get the right rc file #
 ###########################
