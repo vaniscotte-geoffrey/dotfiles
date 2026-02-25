@@ -1,0 +1,124 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = false
+command_timeout = 1000
+palette = 'catppuccin_mocha'
+
+format = """
+$character\
+[█](fg:secondary bg:secondary)\
+$directory\
+[█](fg:secondary bg:surface0)\
+[$git_branch\
+$git_state\
+$git_status](bold bg:surface0 fg:white)\
+$fill\
+$cmd_duration\
+[](fg:maroon bg:surface0)\
+[ ](fg:surface0 bg:maroon)\
+$username\
+[](fg:green bg:surface1)\
+[󰌽 ](fg:green bg:surface0 inverted)\
+$hostname\
+$line_break\
+> """
+
+[character]
+format = "$symbol"
+error_symbol = "[█](fg:red bg:surface0)[ ERROR](fg:red bg:surface0 inverted bold)[](fg:red bg:secondary)"
+success_symbol = "[█](fg:primary bg:surface0)[ PROMPT](fg:primary bg:surface0 inverted bold)[](fg:primary bg:secondary)"
+
+[fill]
+symbol = ' '
+style = 'bg:surface0'
+
+[package]
+disabled = false
+
+[cmd_duration]
+min_time = 1000
+show_milliseconds = false
+disabled = false
+format="[󰞌 $duration ]($style)"
+style="bold bg:surface0"
+
+[directory]
+truncation_length = 5
+format = "[󰉋 $path](fg:surface0 bg:secondary)[$lock_symbol]($lock_style)"
+style = "bold fg:primary bg:secondary"
+read_only = "🔒"
+read_only_style= "bold white"
+
+[username]
+show_always = true
+style_user = "bg:surface1"
+style_root = "bg:surface1"
+format = '[ $user ]($style)'
+
+[hostname]
+format = "[ $hostname ]($style)"
+ssh_only = false
+trim_at = ".companyname.com"
+disabled = false
+style = "fg:green bg:surface1"
+
+[git_commit]
+commit_hash_length = 8
+style = "bold white"
+
+[status]
+style = "bg:transparent"
+symbol = "💥 "
+format = '($style)'
+disabled = false
+
+[git_branch]
+format = " 󰘬 $branch"
+style = "bold fg:surface1 bg:surface0"
+
+[git_status]
+format = " $conflicted$untracked$modified$staged$renamed$deleted$ahead_behind$stashed"
+style = "cyan"
+conflicted = ""
+untracked = ""
+modified = ""
+staged = ""
+renamed = ""
+deleted = ""
+stashed = "≡"
+
+[git_state]
+format = '\([$state( $progress_current/$progress_total)]($style)\) '
+style = "cyan"
+
+
+[palettes.catppuccin_mocha]
+rosewater = "#f5e0dc"
+flamingo = "#f2cdcd"
+pink = "#f5c2e7"
+mauve = "#cba6f7"
+red = "#f38ba8"
+maroon = "#eba0ac"
+peach = "#fab387"
+yellow = "#f9e2af"
+green = "#a6e3a1"
+teal = "#94e2d5"
+sky = "#89dceb"
+sapphire = "#74c7ec"
+blue = "#89b4fa"
+lavender = "#b4befe"
+text = "#cdd6f4"
+subtext1 = "#bac2de"
+subtext0 = "#a6adc8"
+overlay2 = "#9399b2"
+overlay1 = "#7f849c"
+overlay0 = "#6c7086"
+surface2 = "#585b70"
+surface1 = "#45475a"
+surface0 = "#313244"
+base = "#1e1e2e"
+mantle = "#181825"
+crust = "#11111b"
+
+primary = "#b4befe"
+secondary = "#f2cdcd"

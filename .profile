@@ -1,7 +1,7 @@
 # ================================
 # GCD
 # ================================
-GIT_ROOT="$HOME/projets"
+GIT_ROOT="$HOME"
 GIT_CACHE="$HOME/.gitionary_cache"
 
 # ================================
@@ -41,13 +41,13 @@ gcd() {
 # ================================
 # AUTOCOMPLETION
 # ================================
-_gcd_complete() {
-  [[ ! -f "$GIT_CACHE" ]] && _gcd_build_cache
-
-  local cur
-  cur="${COMP_WORDS[COMP_CWORD]}"
-
-  COMPREPLY=($(compgen -W "$(basename -a $(cat "$GIT_CACHE"))" -- "$cur"))
-}
-
-complete -F _gcd_complete gcd
+# _gcd_complete() {
+#   [[ ! -f "$GIT_CACHE" ]] && _gcd_build_cache
+#
+#   local cur
+#   cur="${COMP_WORDS[COMP_CWORD]}"
+#
+#   COMPREPLY=($(compgen -W "$(basename -a $(cat "$GIT_CACHE"))" -- "$cur"))
+# }
+#
+# complete -F _gcd_complete gcd &>/dev/null
