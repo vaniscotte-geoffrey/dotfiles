@@ -1,5 +1,6 @@
 return {
   "nvim-treesitter/nvim-treesitter",
+  branch = "master",
   opts = {
     auto_install = true,
     highlight = { enable = true },
@@ -15,6 +16,7 @@ return {
   },
   {
     "nvim-treesitter",
+    branch = "master",
     opts = function(_, opts)
       if type(opts.ensure_installed) == "table" then
         vim.list_extend(opts.ensure_installed, { "angular", "scss" })
