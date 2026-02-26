@@ -52,10 +52,21 @@ gcd() {
 #
 # complete -F _gcd_complete gcd &>/dev/null
 
+# ===============================
+# DETERMINE THE TERM
+# ===============================
+
+if [[ $(echo $0) == *"bash"* ]]; then
+  TERM_TYPE="bash"
+elif [[ $(echo $0) == *"zsh"* ]]; then
+  TERM_TYPE="zsh"
+else
+  echo "Terminal must be bash or zsh... Exiting."
+  exit 1
+fi
 
 # ===============================
 # STARSHIP
 # ===============================
 
-TERM=$(echo $0 | rev | cut -d'/' -f 1 | rev)
-eval "$(starship init $TERM)"
+eval "$(starship init $TERM_TYPE)"
