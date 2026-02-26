@@ -51,3 +51,11 @@ gcd() {
 # }
 #
 # complete -F _gcd_complete gcd &>/dev/null
+
+
+# ===============================
+# STARSHIP
+# ===============================
+
+TERM=$(echo $0 | rev | cut -d'/' -f 1 | rev)
+eval "$(starship init $TERM)"
