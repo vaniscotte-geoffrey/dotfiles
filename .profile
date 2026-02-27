@@ -56,9 +56,9 @@ gcd() {
 # DETERMINE THE TERM
 # ===============================
 
-if [[ $(echo $0) == *"bash"* ]]; then
+if [ -f "$HOME/.bashrc" ]; then
   TERM_TYPE="bash"
-elif [[ $(echo $0) == *"zsh"* ]]; then
+elif [ -f "$HOME/.zshrc" ]; then
   TERM_TYPE="zsh"
 else
   echo "Terminal must be bash or zsh... Exiting."
