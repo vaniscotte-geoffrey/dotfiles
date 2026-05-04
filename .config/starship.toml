@@ -11,7 +11,7 @@ $directory\
 [█](fg:secondary bg:surface0)\
 [$git_branch\
 $git_state\
-$git_status](bold bg:surface0 fg:white)\
+$git_status](bold bg:surface0 fg:secondary)\
 $fill\
 $cmd_duration\
 [](fg:maroon bg:surface0)\
