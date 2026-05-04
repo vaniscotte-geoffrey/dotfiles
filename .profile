@@ -17,24 +17,29 @@ _gcd_build_cache() {
 # MAIN FUNCTION
 # ================================
 gcd() {
-
-  # Build cache si inexistant
-  [[ ! -f "$GIT_CACHE" ]] && _gcd_build_cache
-
-  # Si aucun argument → fuzzy interactif
-  if [[ -z "$1" ]]; then
-    dir=$(cat "$GIT_CACHE" | fzf --height 40% --reverse)
-    [[ -n "$dir" ]] && cd "$dir"
-    return
-  fi
-
-  # Sinon recherche directe
-  match=$(grep -i "$1" "$GIT_CACHE" | head -n1)
-
-  if [[ -n "$match" ]]; then
-    cd "$match"
+  # Build cache if option is set
+  if [[ $1 == "--refresh" ]]; then 
+    _gcd_build_cache
   else
-    echo "Projet introuvable"
+
+    # Build cache si inexistant
+    [[ ! -f "$GIT_CACHE" ]] && _gcd_build_cache
+
+    # Si aucun argument → fuzzy interactif
+    if [[ -z "$1" ]]; then
+      dir=$(cat "$GIT_CACHE" | fzf --height 40% --reverse)
+      [[ -n "$dir" ]] && cd "$dir"
+      return
+    fi
+
+    # Sinon recherche directe
+    match=$(grep -i "$1" "$GIT_CACHE" | head -n1)
+
+    if [[ -n "$match" ]]; then
+      cd "$match"
+    else
+      echo "Projet introuvable"
+    fi
   fi
 }
 
