@@ -1,0 +1,5 @@
+require("plugins.navigation.barbar")
+require("plugins.navigation.telescope")
+require("plugins.navigation.oil")
+require("plugins.navigation.fzf-lua")
+require("plugins.navigation.toggleterm")

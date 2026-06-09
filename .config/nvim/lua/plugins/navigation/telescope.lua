@@ -1,0 +1,11 @@
+-- vim.pack.add({
+--   { src = "https://github.com/nvim-lua/plenary.nvim", version = "master" }
+-- })
+--
+-- require("plenary").setup()
+--
+-- vim.pack.add({
+--   { src = "https://github.com/nvim-telescope/telescope.nvim", version = "master" }
+-- })
+--
+-- require("telescope").setup()
