@@ -1,0 +1,44 @@
+
+--   { src = "https://github.com/zongben/dbout.nvim", version = "main", build = "npm install", cmd = { "Dbout" } },
+-- })
+--
+-- require("dbout").setup({
+--   ui = {
+--     -- See layout configuration section.
+--     layout = {
+--       inspector = 1,
+--       viewer = 3,
+--     },
+--     -- Open utility panels by default when a buffer attaches to a connection.
+--     init_open = {
+--       inspector = true,
+--       viewer = true,
+--     },
+--   },
+--   keymaps = {
+--     global = {
+--       toggle_inspector = "<F12>",
+--       toggle_viewer = "<F11>",
+--       close = "q",
+--     },
+--     queryer = {
+--       query = "<F5>",
+--       format = "<F2>",
+--     },
+--     inspector = {
+--       next_tab = "L",
+--       previous_tab = "H",
+--       inspect = "I",
+--       back = "<BS>",
+--     },
+--   },
+--   -- Called when a queryer buffer attaches to a connection.
+--   -- Use this to configure your preferred LSP.
+--   -- This function provides connection details to help set up the LSP.
+--   on_attach = function(conn, bufnr)
+--     -- conn is a table
+--     -- {
+--     --   name, db_type, host, port, user, password, database, connstr
+--     -- }
+--   end
+-- })

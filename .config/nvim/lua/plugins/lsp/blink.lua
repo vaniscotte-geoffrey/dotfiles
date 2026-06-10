@@ -1,8 +1,9 @@
-vim.pack.add({ 'https://github.com/saghen/blink.lib', 'https://github.com/saghen/blink.cmp' })
-local cmp = require('blink.cmp')
-cmp.setup({
+vim.pack.add({
+  { src = 'https://github.com/saghen/blink.cmp', version = vim.version.range("^1") }
+})
+
+require('blink.cmp').setup({
   keymap = {
-    preset = "default",
-    ["C-<enter>"] = { "accept" },
+    preset = "enter",
   },
 })

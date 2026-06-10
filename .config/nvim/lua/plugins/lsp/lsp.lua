@@ -45,8 +45,4 @@ vim.lsp.config("jdtls", {
   },
 })
 
-vim.lsp.config("sqls", {
-
-})
-
 vim.diagnostic.config({ virtual_text = true })

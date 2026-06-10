@@ -10,25 +10,27 @@ local function git()
     local added   = git_info.added and (" +" .. git_info.added) or ""
     local changed = git_info.changed and (" ~" .. git_info.changed) or ""
     local removed = git_info.removed and (" -" .. git_info.removed) or ""
-    
+
     if git_info.added == 0 then added = "" end
     if git_info.changed == 0 then changed = "" end
     if git_info.removed == 0 then removed = "" end
 
     return table.concat({
-        "[ ", -- branch icon
+        "  ", -- branch icon
         head,
         added, changed, removed,
-        "]",
+        " ",
     })
 end
 
 function Statusline.active()
     return table.concat {
-        "[%f] ",
+        "%f",
+        " | ",
         git(),
+        " | ",
         "%=",
-        "%y [%P %l:%c]"
+        "%y | %P %l:%c |"
     }
 end
 

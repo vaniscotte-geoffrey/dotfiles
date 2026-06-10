@@ -137,3 +137,11 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
   end,
 })
+
+-- sqls 
+vim.api.nvim_create_autocmd('User', {
+  pattern = 'SqlsConnectionChoice',
+  callback = function(event)
+    vim.notify(event.data.choice)
+  end,
+})

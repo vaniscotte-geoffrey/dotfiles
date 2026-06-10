@@ -28,6 +28,9 @@ $PCK_CMD install neovim
 echo "Installing starship..."
 $PCK_CMD install starship
 
+echo "Installing go..."
+$PCK_CMD install go
+
 ###########################
 # Get the right rc file #
 ###########################
