@@ -1,15 +1,15 @@
--- vim.pack.add({
---   { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
--- })
---
--- require("nvim-treesitter").setup()
+vim.pack.add({
+  { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
+})
+
+require("nvim-treesitter").setup()
 
 
 vim.pack.add {
   { src = "https://github.com/romus204/tree-sitter-manager.nvim", version = vim.version.range("4.x") }
 }
 
-require("tree-sitter-manager").setup({
+require("nvim-treesitter").setup({
   -- Default Options
   ensure_installed = {
     "typescript",
