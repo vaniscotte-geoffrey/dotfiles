@@ -1,6 +1,9 @@
+local lombok_path = vim.fn.stdpath("data") .. "/mason/packages/jdtls/lombok.jar"
+
 vim.lsp.config("jdtls", {
   cmd = {
     "jdtls",
-    vim.env.JDTLS_ARG,
+    "--jvm-arg=-javaagent:" .. lombok_path,
+    -- vim.env.JDTLS_ARG,
   }
 })
