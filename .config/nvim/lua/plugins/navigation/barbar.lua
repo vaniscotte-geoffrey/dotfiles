@@ -42,7 +42,7 @@ map("n", "<leader>bc", "<cmd>BufferClose<cr>", opts)
 map("n", "<leader>bc!", "<cmd>!BufferClose<cr>", opts)
 map("n", "<leader>bhc", "<cmd>BufferCloseBuffersLeft<cr>", opts)
 map("n", "<leader>blc", "<cmd>BufferCloseBuffersRight<cr>", opts)
-map("n", "<leader>boc", "<cmd>BufferCloseAllButCurrent", opts)
+map("n", "<leader>bbc", "<cmd>BufferCloseAllButCurrent<cr>", opts)
 
 -- Wipeout buffer
 --                 :BufferWipeout

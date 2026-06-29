@@ -9,6 +9,11 @@
       "src": "https://github.com/goolord/alpha-nvim",
       "version": "'main'"
     },
+    "auto-indent.nvim": {
+      "rev": "46801cf8857d42a20a73c40b0a5d3dfe8b2b6192",
+      "src": "https://github.com/VidocqH/auto-indent.nvim",
+      "version": "'main'"
+    },
     "barbar.nvim": {
       "rev": "a4bef5b4fc1f064f2f673172252028eae18191c9",
       "src": "https://github.com/romgrk/barbar.nvim",
