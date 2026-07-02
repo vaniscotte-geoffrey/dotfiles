@@ -7,3 +7,9 @@ require("plugins.editing")
 require("plugins.writing")
 require("plugins.git")
 require("plugins.ai")
+
+vim.pack.add({
+  { src = "https://github.com/vaniscotte-geoffrey/scribe.nvim", version = "master" }
+})
+
+require("scribe").setup()
