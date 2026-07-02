@@ -14,6 +14,11 @@
       "src": "https://github.com/VidocqH/auto-indent.nvim",
       "version": "'main'"
     },
+    "autoclose.nvim": {
+      "rev": "bafd0368716216fa6a7bb2a43ecd889b44efdb46",
+      "src": "https://github.com/m4xshen/autoclose.nvim",
+      "version": "'main'"
+    },
     "barbar.nvim": {
       "rev": "a4bef5b4fc1f064f2f673172252028eae18191c9",
       "src": "https://github.com/romgrk/barbar.nvim",
@@ -71,6 +76,16 @@
       "src": "https://github.com/lewis6991/gitsigns.nvim",
       "version": "'v2.1.0'"
     },
+    "goyo.vim": {
+      "rev": "9c72fdf2d202914318581f9f0dd09fd102f8504d",
+      "src": "https://github.com/junegunn/goyo.vim",
+      "version": "'master'"
+    },
+    "limelight.vim": {
+      "rev": "617064e84e896f6f36b5e559f8e6486d632f68ed",
+      "src": "https://github.com/junegunn/limelight.vim",
+      "version": "'master'"
+    },
     "lspkind.nvim": {
       "rev": "c7274c48137396526b59d86232eabcdc7fed8a32",
       "src": "https://github.com/onsails/lspkind.nvim"
@@ -106,6 +121,11 @@
       "rev": "f535005e6ad1016383f24e39559833759453564e",
       "src": "https://github.com/MunifTanjim/nui.nvim",
       "version": "'0.4.0'"
+    },
+    "nvim-ai-cli": {
+      "rev": "8366992935b939e89c60cf44e028109554ee8d21",
+      "src": "https://github.com/bankaert-benoit/nvim-ai-cli",
+      "version": "'main'"
     },
     "nvim-cmp": {
       "rev": "a1d504892f2bc56c2e79b65c6faded2fd21f3eca",
@@ -172,6 +192,11 @@
     "trouble.nvim": {
       "rev": "bd67efe408d4816e25e8491cc5ad4088e708a69a",
       "src": "https://github.com/folke/trouble.nvim"
+    },
+    "vim-closetag": {
+      "rev": "d0a562f8bdb107a50595aefe53b1a690460c3822",
+      "src": "https://github.com/alvan/vim-closetag",
+      "version": "'master'"
     }
   }
 }

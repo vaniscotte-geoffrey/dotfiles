@@ -1,11 +1,9 @@
-require("plugins.webdev-icon")
-require("plugins.catppuccin")
-
-require("plugins.gitsigns")
-
+require("plugins.ui")
+require("plugins.themes")
 require("plugins.commands")
 require("plugins.navigation")
 require("plugins.lsp")
-require("plugins.ui")
-
-require("plugins.maven")
+require("plugins.editing")
+require("plugins.writing")
+require("plugins.git")
+require("plugins.ai")
