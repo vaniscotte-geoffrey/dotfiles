@@ -1,9 +1,7 @@
-vim.pack.add({
-  { src = 'https://github.com/saghen/blink.cmp', version = vim.version.range("^1") }
-})
+local M = {}
 
-require('blink.cmp').setup({
-  keymap = {
-    preset = "enter",
-  },
-})
+function M.capabilities(overrides)
+  return require("blink.cmp").get_lsp_capabilities(overrides or {})
+end
+
+return M

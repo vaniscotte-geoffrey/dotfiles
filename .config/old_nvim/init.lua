@@ -1,2 +1,2 @@
-require("conf")
--- require("nconf")
+require("configs")
+require("plugins")

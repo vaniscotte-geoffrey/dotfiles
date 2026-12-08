@@ -1,151 +1,97 @@
-local function augroup(name)
-  return vim.api.nvim_create_augroup("user_" .. name, { clear = true })
-end
+local augroup = vim.api.nvim_create_augroup("UserConfig", { clear = true })
 
-vim.api.nvim_create_user_command('PackUpdate', function()
+vim.api.nvim_create_user_command("PackUpdate", function()
   vim.pack.update()
-end, {})
+end, { desc = "Update all plugins" })
 
--- Check if we need to reload the file when it changed
-vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
-  group = augroup("checktime"),
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "TermClose", "TermLeave" }, {
+  group = augroup,
   callback = function()
-    if vim.o.buftype ~= "nofile" then
-      vim.cmd("checktime")
+    if vim.o.buftype ~= "prompt" then
+      vim.cmd.checktime()
     end
   end,
+  desc = "Reload files changed on disk",
 })
 
--- Highlight on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
-  group = augroup("highlight_yank"),
+  group = augroup,
+  callback = function() vim.highlight.on_yank({ timeout = 200 }) end,
+  desc = "Highlight yanked text",
+})
+
+vim.api.nvim_create_autocmd("VimResized", {
+  group = augroup,
+  callback = function() vim.cmd.wincmd("=") end,
+  desc = "Equalize splits on resize",
+})
+
+vim.api.nvim_create_autocmd("BufReadPost", {
+  group = augroup,
   callback = function()
-    (vim.hl or vim.highlight).on_yank()
+    local line = vim.fn.line("'\"")
+    if line > 1 and line <= vim.fn.line("$") then
+      vim.cmd.normal({ args = { 'g`"' }, bang = true })
+    end
   end,
+  desc = "Restore last cursor position",
 })
 
--- resize splits if window got resized
-vim.api.nvim_create_autocmd({ "VimResized" }, {
-  group = augroup("resize_splits"),
+vim.api.nvim_create_autocmd("TermOpen", {
+  group = augroup,
   callback = function()
-    local current_tab = vim.fn.tabpagenr()
-    vim.cmd("tabdo wincmd =")
-    vim.cmd("tabnext " .. current_tab)
+    vim.wo.number = false
+    vim.wo.relativenumber = false
+    vim.cmd.startinsert()
   end,
+  desc = "Start terminals in insert mode",
 })
 
+local transient = {
+  "alpha", "checkhealth", "git", "gitcommit", "help", "lazygit", "man",
+  "notify", "noice", "oil", "qf", "trouble", "fugitive", "dapui_*",
+  "dap-repl", "markview", "spectre", "terminal",
+}
 
--- make it easier to close man-files when opened inline
 vim.api.nvim_create_autocmd("FileType", {
-  group = augroup("man_unlisted"),
-  pattern = { "man" },
-  callback = function(event)
-    vim.bo[event.buf].buflisted = false
+  group = augroup,
+  pattern = transient,
+  callback = function(ev)
+    vim.bo[ev.buf].buflisted = false
+    vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = ev.buf, silent = true, desc = "Close window" })
   end,
+  desc = "Make transient buffers easy to close",
 })
 
--- close some filetypes with <q>
-vim.api.nvim_create_autocmd("FileType", {
-  group = augroup("close_with_q"),
-  pattern = {
-    "PlenaryTestPopup",
-    "checkhealth",
-    "dbout",
-    "gitsigns-blame",
-    "grug-far",
-    "help",
-    "lspinfo",
-    "neotest-output",
-    "neotest-output-panel",
-    "neotest-summary",
-    "notify",
-    "qf",
-    "spectre_panel",
-    "startuptime",
-    "tsplayground",
-  },
-  callback = function(event)
-    vim.bo[event.buf].buflisted = false
-    vim.schedule(function()
-      vim.keymap.set("n", "q", function()
-        vim.cmd("close")
-        pcall(vim.api.nvim_buf_delete, event.buf, { force = true })
-      end, {
-        buffer = event.buf,
-        silent = true,
-        desc = "Quit buffer",
-      })
-    end)
-  end,
-})
+local prose = { "text", "plaintext", "markdown", "typst", "gitcommit", "rst" }
 
--- wrap and check for spell in text filetypes
 vim.api.nvim_create_autocmd("FileType", {
-  group = augroup("wrap_spell"),
-  pattern = { "text", "plaintex", "typst", "gitcommit", "markdown" },
+  group = augroup,
+  pattern = prose,
   callback = function()
-    vim.opt_local.wrap = true
-    vim.opt_local.spell = true
+    vim.wo.wrap = true
+    vim.wo.linebreak = true
+    vim.wo.spell = true
   end,
+  desc = "Comfortable settings for prose",
 })
 
--- Fix conceallevel for json files
-vim.api.nvim_create_autocmd({ "FileType" }, {
-  group = augroup("json_conceal"),
+vim.api.nvim_create_autocmd("FileType", {
+  group = augroup,
   pattern = { "json", "jsonc", "json5" },
-  callback = function()
-    vim.opt_local.conceallevel = 0
-  end,
+  callback = function() vim.wo.conceallevel = 0 end,
+  desc = "Do not conceal JSON",
 })
 
--- Set filetype for .env and .env.* files
-vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
-  group = augroup("env_filetype"),
-  pattern = { "*.env", ".env.*" },
-  callback = function()
-    vim.opt_local.filetype = "sh"
-  end,
-})
-
--- Set filetype for .toml files
-vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
-  group = augroup("toml_filetype"),
-  pattern = { "*.tomg-config*" },
-  callback = function()
-    vim.opt_local.filetype = "toml"
-  end,
-})
-
--- Set filetype for .ejs files
-vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
-  group = augroup("ejs_filetype"),
-  pattern = { "*.ejs", "*.ejs.t" },
-  callback = function()
-    vim.opt_local.filetype = "embedded_template"
-  end,
-})
-
--- Set filetype for .code-snippets files
-vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
-  group = augroup("code_snippets_filetype"),
-  pattern = { "*.code-snippets" },
-  callback = function()
-    vim.opt_local.filetype = "json"
-  end,
-})
-
--- Treesitter
 vim.api.nvim_create_autocmd("FileType", {
-  callback = function()
-    pcall(vim.treesitter.start)
-    vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+  group = augroup,
+  callback = function(ev)
+    local ok = pcall(vim.treesitter.start, ev.buf)
+    if ok then
+      vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+      vim.wo[0][0].foldmethod = "expr"
+      vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    end
   end,
-})
-
--- sqls 
-vim.api.nvim_create_autocmd('User', {
-  pattern = 'SqlsConnectionChoice',
-  callback = function(event)
-    vim.notify(event.data.choice)
-  end,
+  desc = "Enable treesitter highlighting, folds and indent",
 })
